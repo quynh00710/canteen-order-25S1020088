@@ -9,7 +9,27 @@ mon = [
 gio_hang = {}
 
 def them_vao_gio(ma_mon, so_luong):
-    pass
+    
+    if so_luong <= 0:
+        print("Số lượng phải lớn hơn 0")
+        return False
+
+    for item in mon:
+
+        if item["ma"] == ma_mon:
+            so_luong_hien_tai = gio_hang.get(ma_mon, 0)
+            tong_so_luong = so_luong_hien_tai + so_luong
+
+            if tong_so_luong > item["con_lai"]:
+                print("Vượt quá số lượng tồn kho")
+                return False
+            
+            gio_hang[ma_mon] = tong_so_luong
+            print("Thêm món vào giỏ hàng thành công")
+            return True
+
+    print("Mã món không tồn tại")
+    return False
 
 def xem_gio_hang():
     pass
